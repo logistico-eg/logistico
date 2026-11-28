@@ -88,8 +88,8 @@ void main() {
 
   group('formatting', () {
     test('money, phones and domain words as on the web console', () {
-      expect(Fmt('ar').money(45000), '45,000 د.ع');
-      expect(Fmt('en').money(45000.4), '45,000 IQD');
+      expect(Fmt('ar').money(45000), '45,000 ج.م');
+      expect(Fmt('en').money(45000.4), '45,000 EGP');
       expect(Fmt.phone('+9647701234567'), '0770 123 4567');
       expect(Fmt('ar').domain('Status', 'Delivered'), 'تم التسليم');
       expect(Fmt('en').place('IQ-BA'), 'Basra');

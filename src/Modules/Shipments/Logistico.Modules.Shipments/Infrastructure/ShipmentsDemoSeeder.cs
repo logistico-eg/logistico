@@ -54,7 +54,7 @@ internal sealed class ShipmentsDemoSeeder(
     // Orders per hour of the day (Baghdad time): quiet mornings, busy evenings after work.
     private static readonly int[] HourWeights = [3, 2, 1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 7, 8, 9, 11, 13, 14, 12, 7];
 
-    // What each demo shop sells, with a price range in thousands of IQD.
+    // What each demo shop sells, with a price range in thousands of EGP.
     private static readonly Dictionary<string, (string Item, int MinK, int MaxK)[]> Catalogue = new(StringComparer.Ordinal)
     {
         ["بوتيك لمار"] = [("فستان سهرة", 45, 160), ("عباية خليجية", 35, 120), ("فستان صيفي", 25, 70), ("طقم بيجامة نسائي", 18, 45)],
@@ -341,7 +341,7 @@ internal sealed class ShipmentsDemoSeeder(
     }
 
     /// <summary>
-    /// Couriers handed in each earlier day's cash in the evening (one short by 5,000 IQD); today's cash is still with them.
+    /// Couriers handed in each earlier day's cash in the evening (one short by 5,000 EGP); today's cash is still with them.
     /// </summary>
     private async Task SeedCashHandoversAsync(CancellationToken ct)
     {
@@ -370,7 +370,7 @@ internal sealed class ShipmentsDemoSeeder(
             var shortBy = first ? 5_000m : 0m;
             first = false;
             db.CashHandovers.Add(CashHandover.Create(tenant.TenantId, await numbers.CashHandoverNumberAsync(ct), courier, parcels, expected - shortBy,
-                shortBy > 0 ? "نقص 5,000 د.ع — يُخصم من المندوب" : null, "seed", at));
+                shortBy > 0 ? "نقص 5,000 ج.م — يُخصم من المندوب" : null, "seed", at));
         }
 
         await db.SaveChangesAsync(ct);
@@ -537,7 +537,7 @@ internal sealed class ShipmentsDemoSeeder(
             Pieces = random.Next(1, 4),
             GrossWeightKg = Math.Round((decimal)(random.NextDouble() * 4) + 0.2m, 3),
             CodAmount = random.Next(5) == 0 ? null : random.Next(product.MinK, product.MaxK + 1) * 1_000m,
-            CodCurrency = "IQD",
+            CodCurrency = "EGP",
             DeliveryFee = customer.Governorate == shop.Governorate ? 5_000m : 8_000m,
         };
 

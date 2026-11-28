@@ -761,7 +761,7 @@ h1.lx-page-title {
 .lx-callout-body > .bp6-heading { margin-block-end: 4px; font-size: var(--lx-font-size); }
 .lx-callout-actions { margin-block-start: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* KPI cards: label + icon, then a large value with a smaller unit (e.g. 131.9 | مليون د.ع) */
+/* KPI cards: label + icon, then a large value with a smaller unit (e.g. 131.9 | مليون ج.م) */
 .lx-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 12px; margin-block-end: 16px; }
 /* KPI cards = Pajamas single stat: a plain label, a large number, colour only on the icon. */
 .lx-kpi {

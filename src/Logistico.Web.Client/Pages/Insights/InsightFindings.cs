@@ -78,14 +78,14 @@ internal static class InsightFindings
         return findings;
     }
 
-    /// <summary>"Prepaid", "Under 25,000 IQD", "25,000 – 50,000 IQD", "200,000 IQD or more".</summary>
+    /// <summary>"Prepaid", "Under 25,000 EGP", "25,000 – 50,000 EGP", "200,000 EGP or more".</summary>
     public static string BasketLabel(int band, IStringLocalizer L)
     {
         var (low, high) = BasketBands.Range(band);
         return band == BasketBands.NoCod ? L["Basket_NoCod"]
-            : low is 0 ? Format(L["Basket_Under"], Fmt.Money(high, "IQD"))
-            : high is null ? Format(L["Basket_Over"], Fmt.Money(low, "IQD"))
-            : Format(L["Basket_Between"], Fmt.Number(low!.Value, 0), Fmt.Money(high, "IQD"));
+            : low is 0 ? Format(L["Basket_Under"], Fmt.Money(high, "EGP"))
+            : high is null ? Format(L["Basket_Over"], Fmt.Money(low, "EGP"))
+            : Format(L["Basket_Between"], Fmt.Number(low!.Value, 0), Fmt.Money(high, "EGP"));
     }
 
     private static string Format(string format, params object?[] args) => string.Format(CultureInfo.CurrentCulture, format, args);

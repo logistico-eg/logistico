@@ -240,7 +240,7 @@ public static class ProductCatalog
     }
 }
 
-/// <summary>Cash-on-delivery amount bands used to compare basket size with refusals (IQD).</summary>
+/// <summary>Cash-on-delivery amount bands used to compare basket size with refusals (EGP).</summary>
 public static class BasketBands
 {
     /// <summary>Upper limits of bands 1…4; band 0 is "no cash on delivery", band 5 is everything above the last limit.</summary>

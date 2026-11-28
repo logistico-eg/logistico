@@ -83,10 +83,10 @@ public sealed partial class CreateShipmentRequest : IValidatableObject
     [Range(typeof(decimal), "0", "1000000000", ParseLimitsInInvariantCulture = true, ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Range))]
     public decimal? CodAmount { get; set; }
 
-    [RegularExpression("^IQD$", ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Currency))]
-    public string? CodCurrency { get; set; } = "IQD";
+    [RegularExpression("^EGP$", ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Currency))]
+    public string? CodCurrency { get; set; } = "EGP";
 
-    /// <summary>Delivery fee charged to the seller (IQD).</summary>
+    /// <summary>Delivery fee charged to the seller (EGP).</summary>
     [Range(typeof(decimal), "0", "10000000", ParseLimitsInInvariantCulture = true, ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Range))]
     public decimal? DeliveryFee { get; set; }
 

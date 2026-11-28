@@ -153,7 +153,7 @@
   <data name="Col_Details" xml:space="preserve"><value>Details</value></data>
   <data name="Col_Driver" xml:space="preserve"><value>Driver</value></data>
   <data name="Col_Due" xml:space="preserve"><value>Waiting</value></data>
-  <data name="Col_DutiesIqd" xml:space="preserve"><value>Duties &amp; fees (IQD)</value></data>
+  <data name="Col_DutiesIqd" xml:space="preserve"><value>Duties &amp; fees (EGP)</value></data>
   <data name="Col_Eta" xml:space="preserve"><value>Expected</value></data>
   <data name="Col_GrossCod" xml:space="preserve"><value>Gross COD collected</value></data>
   <data name="Col_Hub" xml:space="preserve"><value>Hub</value></data>
@@ -335,7 +335,7 @@
   <data name="FailureWillReturn" xml:space="preserve"><value>This is the last attempt ({0}). The parcel will go back to the seller automatically.</value></data>
   <data name="Field_Address" xml:space="preserve"><value>Address</value></data>
   <data name="Field_Area" xml:space="preserve"><value>Area / district</value></data>
-  <data name="Field_AssessedDutyIqd" xml:space="preserve"><value>Assessed duty (IQD at 1,310)</value></data>
+  <data name="Field_AssessedDutyIqd" xml:space="preserve"><value>Assessed duty (EGP at 1,310)</value></data>
   <data name="Field_AssessmentNo" xml:space="preserve"><value>Assessment notice no.</value></data>
   <data name="Field_BrokerName" xml:space="preserve"><value>Customs broker / declarant</value></data>
   <data name="Field_CancelReason" xml:space="preserve"><value>Reason</value></data>
@@ -356,7 +356,7 @@
   <data name="Field_CustomsValueUsd" xml:space="preserve"><value>Customs value (USD)</value></data>
   <data name="Customs_NeededToRelease" xml:space="preserve"><value>Needed to release</value></data>
   <data name="Customs_DeclaredAs" xml:space="preserve"><value>The shipper declared {0}; enter it in US dollars from the invoice.</value></data>
-  <data name="Customs_DeclaredInDinars" xml:space="preserve"><value>The shipper declared {0}, converted at the official rate of {1} dinars per dollar.</value></data>
+  <data name="Customs_DeclaredInpounds" xml:space="preserve"><value>The shipper declared {0}, converted at the official rate of {1} pounds per dollar.</value></data>
   <data name="Field_DeclarationNo" xml:space="preserve"><value>ASYCUDA registration no.</value></data>
   <data name="Field_DeclaredValue" xml:space="preserve"><value>Declared value</value></data>
   <data name="Field_DeliveryFee" xml:space="preserve"><value>Delivery fee</value></data>
@@ -411,7 +411,7 @@
   <data name="Field_ShelfCapacity" xml:space="preserve"><value>Shelf capacity (parcels)</value></data>
   <data name="Field_Shipper" xml:space="preserve"><value>Shipper</value></data>
   <data name="Field_ShopName" xml:space="preserve"><value>Shop name</value></data>
-  <data name="Field_TaxAndFeesIqd" xml:space="preserve"><value>Stamp &amp; port fees (IQD)</value></data>
+  <data name="Field_TaxAndFeesIqd" xml:space="preserve"><value>Stamp &amp; port fees (EGP)</value></data>
   <data name="Field_ToHub" xml:space="preserve"><value>To hub</value></data>
   <data name="Field_Truck" xml:space="preserve"><value>Truck</value></data>
   <data name="Field_VehiclePlate" xml:space="preserve"><value>Plate number</value></data>
@@ -462,8 +462,8 @@
   <data name="InboundTrucksHint" xml:space="preserve"><value>Parcels on the road to this hub</value></data>
   <data name="InternationalPipeline" xml:space="preserve"><value>International shipments by status</value></data>
   <data name="InvalidTrackingNumber" xml:space="preserve"><value>That doesn't look like a Logistico tracking number. Please check the digits.</value></data>
-  <data name="Iqd" xml:space="preserve"><value>IQD</value></data>
-  <data name="IqdHint" xml:space="preserve"><value>IQD</value></data>
+  <data name="Iqd" xml:space="preserve"><value>EGP</value></data>
+  <data name="IqdHint" xml:space="preserve"><value>EGP</value></data>
   <data name="ItemsPlaceholder" xml:space="preserve"><value>What is in the parcel?</value></data>
   <data name="Journey" xml:space="preserve"><value>Journey</value></data>
   <data name="Kg" xml:space="preserve"><value>kg</value></data>
@@ -622,7 +622,7 @@
   <data name="Mobile_Module_manager_shelf_check" xml:space="preserve"><value>Shelf checks</value></data>
   <data name="Mobile_Module_manager_finance" xml:space="preserve"><value>Cash and payouts</value></data>
   <data name="Mobile_Scanning" xml:space="preserve"><value>Scanning</value></data>
-  <data name="Mobile_ScanningHint" xml:space="preserve"><value>Built-in scanners of Android handhelds and Bluetooth/USB scanner guns always work; the camera is for ordinary phones.</value></data>
+  <data name="Mobile_ScanningHint" xml:space="preserve"><value>Built-in scanners of Android handhelds and Bluetooth/USB scanner guns always work; the camera is for orpoundy phones.</value></data>
   <data name="Mobile_CameraScanning" xml:space="preserve"><value>Allow scanning with the phone camera</value></data>
   <data name="Mobile_KnownScanners" xml:space="preserve"><value>The app already listens to Zebra (DataWedge set to com.logistico.SCAN), Urovo, Sunmi, Newland, iData and Chainway scanners, and to any scanner gun. For another handheld, enter the broadcast its scanner sends:</value></data>
   <data name="Mobile_ScannerAction" xml:space="preserve"><value>Broadcast action</value></data>
@@ -1021,7 +1021,7 @@
   <data name="Sec_Routing" xml:space="preserve"><value>Route across Iraq</value></data>
   <data name="Sec_Seller" xml:space="preserve"><value>Seller</value></data>
   <data name="Sec_Shipper" xml:space="preserve"><value>Shipper</value></data>
-  <data name="Sec_ValuationAndDuties" xml:space="preserve"><value>Valuation &amp; duties (CBI rate 1 USD = 1,310 IQD)</value></data>
+  <data name="Sec_ValuationAndDuties" xml:space="preserve"><value>Valuation &amp; duties (CBI rate 1 USD = 1,310 EGP)</value></data>
   <data name="SelectedN" xml:space="preserve"><value>{0} selected</value></data>
   <data name="SellerBalancesSubtitle" xml:space="preserve"><value>Delivered cash-on-delivery orders not yet remitted to the seller</value></data>
   <data name="SellerBalancesTitle" xml:space="preserve"><value>Seller balances awaiting payout</value></data>
@@ -1717,7 +1717,7 @@
   <data name="Plan_Set_TimeLimitHint" xml:space="preserve"><value>More time can find better courier runs; truck plans usually prove optimal much sooner.</value></data>
   <data name="Plan_Set_Save" xml:space="preserve"><value>Save settings</value></data>
   <data name="Plan_Set_Saved" xml:space="preserve"><value>Planning settings saved.</value></data>
-  <data name="Unit_Iqd" xml:space="preserve"><value>IQD</value></data>
+  <data name="Unit_Iqd" xml:space="preserve"><value>EGP</value></data>
   <data name="Unit_Kg" xml:space="preserve"><value>kg</value></data>
   <data name="Unit_Km" xml:space="preserve"><value>km</value></data>
   <data name="Unit_Kmh" xml:space="preserve"><value>km/h</value></data>

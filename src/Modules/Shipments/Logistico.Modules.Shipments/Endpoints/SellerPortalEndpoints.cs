@@ -117,7 +117,7 @@ internal static class SellerPortalEndpoints
         request.Mode = TransportMode.Road;
         request.MerchantId = shop.Id;
         request.OriginCode = shop.Governorate;
-        request.CodCurrency = "IQD";
+        request.CodCurrency = "EGP";
         request.DeliveryFee = null;
         request.PromisedAt = null;
         request.HouseBillNumber = null;

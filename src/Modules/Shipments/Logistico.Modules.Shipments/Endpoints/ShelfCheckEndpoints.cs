@@ -15,7 +15,7 @@ namespace Logistico.Modules.Shipments.Endpoints;
 
 /// <summary>
 /// Shelf checks (cycle counts): count what is really on a hub shelf, or in the whole hub, against what the system says.
-/// Fixing what the count finds (a parcel on the wrong shelf, one the system has elsewhere) is an ordinary receive scan.
+/// Fixing what the count finds (a parcel on the wrong shelf, one the system has elsewhere) is an orpoundy receive scan.
 /// </summary>
 internal static class ShelfCheckEndpoints
 {

@@ -8,7 +8,7 @@ namespace Logistico.Modules.Shipments.Contracts.Rules;
 
 /// <summary>
 /// Parses unstructured Iraqi Instagram DM / WhatsApp / Excel order messages (Arabic &amp; English)
-/// into structured <see cref="CreateShipmentRequest"/> drafts with governorate, district, landmark, phone, and IQD COD detection.
+/// into structured <see cref="CreateShipmentRequest"/> drafts with governorate, district, landmark, phone, and EGP COD detection.
 /// </summary>
 public static partial class SmartOrderParser
 {
@@ -177,7 +177,7 @@ public static partial class SmartOrderParser
             textWithoutPhone = normalized.Remove(phoneMatch.Index, phoneMatch.Length);
         }
 
-        // 2. Extract COD amount in IQD (e.g. "45 الف", "45,000", "45000", "35k"). House, alley and block numbers are
+        // 2. Extract COD amount in EGP (e.g. "45 الف", "45,000", "45000", "35k"). House, alley and block numbers are
         //    address, not money: they are hidden from the search (same length, so positions stay right).
         decimal? codAmount = null;
         var amountText = AddressNumberRegex().Replace(textWithoutPhone, m => new string('#', m.Length));
@@ -193,7 +193,7 @@ public static partial class SmartOrderParser
             if (numberMatch.Success)
             {
                 var cleanDigits = numberMatch.Groups[1].Value.Replace(",", "").Replace(".", "");
-                // Prices in dinars are whole hundreds (250 is the smallest note); "1205" is an alley, not a price.
+                // Prices in pounds are whole hundreds (250 is the smallest note); "1205" is an alley, not a price.
                 if (decimal.TryParse(cleanDigits, NumberStyles.Any, CultureInfo.InvariantCulture, out var parsedAmount) && parsedAmount >= 1_000m && parsedAmount % 250 == 0)
                 {
                     codAmount = parsedAmount;
@@ -334,7 +334,7 @@ public static partial class SmartOrderParser
     [GeneratedRegex(@"\b(\d{1,4}(?:\.\d+)?)\s*(?:الف|ألف|آلاف|الاف|k|K)\b")]
     private static partial Regex ThousandWordAmountRegex();
 
-    [GeneratedRegex(@"\b(\d{1,3}(?:[,\.]\d{3})+|\d{4,8})\s*(?:د\.?ع|دينار|IQD|iqd)?\b")]
+    [GeneratedRegex(@"\b(\d{1,3}(?:[,\.]\d{3})+|\d{4,8})\s*(?:د\.?ع|جنيه|EGP|iqd)?\b")]
     private static partial Regex ExplicitIqdAmountRegex();
 
     [GeneratedRegex(@"[\r\n\t\|\-—/،,;]+")]

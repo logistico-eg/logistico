@@ -86,7 +86,7 @@
                 }
             </td>
             <td><Cell Title="@item.ConsigneeName" Sub="@item.ShipperName" /></td>
-            <td class="lx-num">@Fmt.Money(item.AssessedDutyIqd + item.TaxAndFeesIqd, "IQD")</td>
+            <td class="lx-num">@Fmt.Money(item.AssessedDutyIqd + item.TaxAndFeesIqd, "EGP")</td>
         </Row>
     </DataTable>
     @if (summary is not null)
@@ -237,10 +237,10 @@
 </Dialog>
 
 @code {
-    /// <summary>What the shipper declared, when it was not in dollars: dinars are converted at the official rate, other currencies are for the clerk.</summary>
+    /// <summary>What the shipper declared, when it was not in dollars: pounds are converted at the official rate, other currencies are for the clerk.</summary>
     private string? DeclaredValueHelper(CustomsQueueItem item) => (item.DeclaredValue, item.DeclaredCurrency) switch
     {
-        ( > 0, "IQD") => string.Format(CultureInfo.CurrentCulture, L["Customs_DeclaredInDinars"], Fmt.Money(item.DeclaredValue, "IQD"), Fmt.Number(CustomsDutyCalculator.OfficialUsdToIqdRate, 0)),
+        ( > 0, "EGP") => string.Format(CultureInfo.CurrentCulture, L["Customs_DeclaredInpounds"], Fmt.Money(item.DeclaredValue, "EGP"), Fmt.Number(CustomsDutyCalculator.OfficialUsdToIqdRate, 0)),
         ( > 0, not "USD") => string.Format(CultureInfo.CurrentCulture, L["Customs_DeclaredAs"], Fmt.Money(item.DeclaredValue, item.DeclaredCurrency)),
         _ => null,
     };

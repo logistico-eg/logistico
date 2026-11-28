@@ -18,7 +18,7 @@ internal sealed class CodSettlement
     public string SettlementNumber { get; private set; } = "";
     public Guid MerchantId { get; private set; }
     public string MerchantName { get; private set; } = "";
-    public string Currency { get; private set; } = "IQD";
+    public string Currency { get; private set; } = "EGP";
     public int ShipmentCount { get; private set; }
     public decimal GrossCodAmount { get; private set; }
     public decimal DeliveryFeesAmount { get; private set; }
@@ -79,7 +79,7 @@ internal sealed class CodSettlement
             SettlementNumber = settlementNumber,
             MerchantId = merchantId,
             MerchantName = merchantName,
-            Currency = "IQD",
+            Currency = "EGP",
             ShipmentCount = shipments.Count,
             GrossCodAmount = gross,
             DeliveryFeesAmount = fees,

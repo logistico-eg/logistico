@@ -13,11 +13,11 @@ public static class Fmt
             return "—";
         }
 
-        var format = currency is "IQD" ? "N0" : "N2";
+        var format = currency is "EGP" ? "N0" : "N2";
         var number = amount.Value.ToString(format, CultureInfo.CurrentCulture);
         var symbol = currency switch
         {
-            "IQD" => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "د.ع" : "IQD",
+            "EGP" => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ج.م" : "EGP",
             "USD" => "$",
             null => "",
             _ => currency,
@@ -27,11 +27,11 @@ public static class Fmt
 
     public static string Totals(IEnumerable<Logistico.Modules.Shipments.Contracts.MoneyTotal> totals)
     {
-        var parts = totals.OrderBy(t => t.Currency == "IQD" ? 0 : 1).Select(t => Money(t.Amount, t.Currency)).ToList();
+        var parts = totals.OrderBy(t => t.Currency == "EGP" ? 0 : 1).Select(t => Money(t.Amount, t.Currency)).ToList();
         return parts.Count == 0 ? "—" : string.Join(" + ", parts);
     }
 
-    /// <summary>Short form for dashboards: 131.9M IQD / 131.9 مليون د.ع. Use the exact amount as a tooltip.</summary>
+    /// <summary>Short form for dashboards: 131.9M EGP / 131.9 مليون ج.م. Use the exact amount as a tooltip.</summary>
     public static string Compact(decimal? amount, string? currency)
     {
         if (amount is null)
@@ -56,7 +56,7 @@ public static class Fmt
         var number = (amount.Value / scale.Value.Divisor).ToString("#,0.#", CultureInfo.CurrentCulture) + scale.Value.Suffix;
         var symbol = currency switch
         {
-            "IQD" => arabic ? "د.ع" : "IQD",
+            "EGP" => arabic ? "ج.م" : "EGP",
             "USD" => "$",
             null => "",
             _ => currency,
@@ -66,7 +66,7 @@ public static class Fmt
 
     public static string CompactTotals(IEnumerable<Logistico.Modules.Shipments.Contracts.MoneyTotal> totals)
     {
-        var parts = totals.OrderBy(t => t.Currency == "IQD" ? 0 : 1).Select(t => Compact(t.Amount, t.Currency)).ToList();
+        var parts = totals.OrderBy(t => t.Currency == "EGP" ? 0 : 1).Select(t => Compact(t.Amount, t.Currency)).ToList();
         return parts.Count == 0 ? "—" : string.Join(" + ", parts);
     }
 
@@ -115,7 +115,7 @@ public static class Fmt
     /// <summary>Hub name for a hub code, or "—".</summary>
     public static string Hub(string? hubCode) => HubCatalog.Find(hubCode)?.Name ?? "—";
 
-    /// <summary>Compact amount split into number and unit for KPI cards: ("131.9", "مليون د.ع").</summary>
+    /// <summary>Compact amount split into number and unit for KPI cards: ("131.9", "مليون ج.م").</summary>
     public static (string Number, string Unit) CompactParts(decimal? amount, string? currency) =>
         amount is null ? (Compact(amount, currency), "") : Parts(Compact(amount, currency), currency);
 
@@ -133,13 +133,13 @@ public static class Fmt
         return cut < 0 ? (text, "") : (text[..cut], text[(cut + 1)..]);
     }
 
-    /// <summary>Compact parts for a set of currency totals (IQD first; other currencies appended to the unit).</summary>
+    /// <summary>Compact parts for a set of currency totals (EGP first; other currencies appended to the unit).</summary>
     public static (string Number, string Unit) CompactTotalParts(IEnumerable<Logistico.Modules.Shipments.Contracts.MoneyTotal> totals)
     {
-        var list = totals.OrderBy(t => t.Currency == "IQD" ? 0 : 1).ToList();
+        var list = totals.OrderBy(t => t.Currency == "EGP" ? 0 : 1).ToList();
         if (list.Count == 0)
         {
-            return ("0", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "د.ع" : "IQD");
+            return ("0", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "ج.م" : "EGP");
         }
 
         var (number, unit) = CompactParts(list[0].Amount, list[0].Currency);

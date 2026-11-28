@@ -167,7 +167,7 @@
   <data name="Col_Details" xml:space="preserve"><value>التفاصيل</value></data>
   <data name="Col_Driver" xml:space="preserve"><value>السائق</value></data>
   <data name="Col_Due" xml:space="preserve"><value>الانتظار</value></data>
-  <data name="Col_DutiesIqd" xml:space="preserve"><value>الرسوم والضرائب (د.ع)</value></data>
+  <data name="Col_DutiesIqd" xml:space="preserve"><value>الرسوم والضرائب (ج.م)</value></data>
   <data name="Col_Eta" xml:space="preserve"><value>الموعد المتوقع</value></data>
   <data name="Col_GrossCod" xml:space="preserve"><value>إجمالي المستلم</value></data>
   <data name="Col_Hub" xml:space="preserve"><value>المحطة</value></data>
@@ -361,7 +361,7 @@
   <data name="FailureWillReturn" xml:space="preserve"><value>هذه المحاولة الأخيرة ({0}). ستُعاد الشحنة إلى المتجر تلقائياً.</value></data>
   <data name="Field_Address" xml:space="preserve"><value>العنوان</value></data>
   <data name="Field_Area" xml:space="preserve"><value>المنطقة / الحي</value></data>
-  <data name="Field_AssessedDutyIqd" xml:space="preserve"><value>الرسم الجمركي المحتسب (د.ع على سعر 1310)</value></data>
+  <data name="Field_AssessedDutyIqd" xml:space="preserve"><value>الرسم الجمركي المحتسب (ج.م على سعر 1310)</value></data>
   <data name="Field_AssessmentNo" xml:space="preserve"><value>رقم إشعار التخميد</value></data>
   <data name="Field_BrokerName" xml:space="preserve"><value>المخلص الجمركي / المصرّح</value></data>
   <data name="Field_CancelReason" xml:space="preserve"><value>السبب</value></data>
@@ -382,7 +382,7 @@
   <data name="Field_CustomsValueUsd" xml:space="preserve"><value>القيمة الجمركية (دولار)</value></data>
   <data name="Customs_NeededToRelease" xml:space="preserve"><value>مطلوب للإفراج</value></data>
   <data name="Customs_DeclaredAs" xml:space="preserve"><value>صرّح المرسل بقيمة {0}؛ أدخلها بالدولار من الفاتورة.</value></data>
-  <data name="Customs_DeclaredInDinars" xml:space="preserve"><value>صرّح المرسل بقيمة {0}، محوّلة بالسعر الرسمي {1} دينار للدولار.</value></data>
+  <data name="Customs_DeclaredInpounds" xml:space="preserve"><value>صرّح المرسل بقيمة {0}، محوّلة بالسعر الرسمي {1} جنيه للدولار.</value></data>
   <data name="Field_DeclarationNo" xml:space="preserve"><value>رقم تسجيل أسيكودا</value></data>
   <data name="Field_DeclaredValue" xml:space="preserve"><value>القيمة المصرّح بها</value></data>
   <data name="Field_DeliveryFee" xml:space="preserve"><value>أجور التوصيل</value></data>
@@ -437,7 +437,7 @@
   <data name="Field_ShelfCapacity" xml:space="preserve"><value>سعة الرفوف (طرود)</value></data>
   <data name="Field_Shipper" xml:space="preserve"><value>المرسل</value></data>
   <data name="Field_ShopName" xml:space="preserve"><value>اسم المتجر</value></data>
-  <data name="Field_TaxAndFeesIqd" xml:space="preserve"><value>رسوم الطوابع والموانئ (د.ع)</value></data>
+  <data name="Field_TaxAndFeesIqd" xml:space="preserve"><value>رسوم الطوابع والموانئ (ج.م)</value></data>
   <data name="Field_ToHub" xml:space="preserve"><value>إلى مركز</value></data>
   <data name="Field_Truck" xml:space="preserve"><value>الشاحنة</value></data>
   <data name="Field_VehiclePlate" xml:space="preserve"><value>رقم اللوحة</value></data>
@@ -496,8 +496,8 @@
   <data name="InboundTrucksHint" xml:space="preserve"><value>طرود في الطريق إلى هذا المركز</value></data>
   <data name="InternationalPipeline" xml:space="preserve"><value>الشحنات الدولية حسب الحالة</value></data>
   <data name="InvalidTrackingNumber" xml:space="preserve"><value>هذا لا يبدو رقم تتبع صحيحاً. يرجى التأكد من الأرقام.</value></data>
-  <data name="Iqd" xml:space="preserve"><value>د.ع</value></data>
-  <data name="IqdHint" xml:space="preserve"><value>بالدينار العراقي</value></data>
+  <data name="Iqd" xml:space="preserve"><value>ج.م</value></data>
+  <data name="IqdHint" xml:space="preserve"><value>بالجنيه العراقي</value></data>
   <data name="ItemsPlaceholder" xml:space="preserve"><value>ماذا يوجد داخل الطرد؟</value></data>
   <data name="Journey" xml:space="preserve"><value>مسار الشحنة</value></data>
   <data name="Kg" xml:space="preserve"><value>كغم</value></data>
@@ -1071,7 +1071,7 @@
   <data name="Sec_Routing" xml:space="preserve"><value>المسار داخل العراق</value></data>
   <data name="Sec_Seller" xml:space="preserve"><value>المتجر</value></data>
   <data name="Sec_Shipper" xml:space="preserve"><value>المرسل</value></data>
-  <data name="Sec_ValuationAndDuties" xml:space="preserve"><value>التقييم والرسوم الجمركية (سعر البنك المركزي 1 دولار = 1310 د.ع)</value></data>
+  <data name="Sec_ValuationAndDuties" xml:space="preserve"><value>التقييم والرسوم الجمركية (سعر البنك المركزي 1 دولار = 1310 ج.م)</value></data>
   <data name="SelectedN" xml:space="preserve"><value>{0} محدد</value></data>
   <data name="SellerBalancesSubtitle" xml:space="preserve"><value>طلبات مسلّمة تم استلام مبالغها ولم تُسدّد للمتجر بعد</value></data>
   <data name="SellerBalancesTitle" xml:space="preserve"><value>أرصدة المتاجر الجاهزة للتسديد</value></data>
@@ -1777,7 +1777,7 @@
   <data name="Plan_Set_TimeLimitHint" xml:space="preserve"><value>الوقت الأطول قد يجد جولات أفضل؛ وخطط الشاحنات تُثبت مثاليتها عادةً أسرع بكثير.</value></data>
   <data name="Plan_Set_Save" xml:space="preserve"><value>حفظ الإعدادات</value></data>
   <data name="Plan_Set_Saved" xml:space="preserve"><value>حُفظت إعدادات التخطيط.</value></data>
-  <data name="Unit_Iqd" xml:space="preserve"><value>د.ع</value></data>
+  <data name="Unit_Iqd" xml:space="preserve"><value>ج.م</value></data>
   <data name="Unit_Kg" xml:space="preserve"><value>كغم</value></data>
   <data name="Unit_Km" xml:space="preserve"><value>كم</value></data>
   <data name="Unit_Kmh" xml:space="preserve"><value>كم/س</value></data>

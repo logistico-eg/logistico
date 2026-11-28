@@ -268,7 +268,7 @@ internal static class InsightsEndpoints
     /// <summary>
     /// The published dataset: one row per governorate, product category, trade lane, basket band and weekday, with
     /// counts, rates and averages only. Rows describing fewer than <paramref name="minimumOrders"/> orders are left out.
-    /// Averages are rounded (basket to 1,000 IQD, hours to 1 decimal) so they cannot be traced back to a single order.
+    /// Averages are rounded (basket to 1,000 EGP, hours to 1 decimal) so they cannot be traced back to a single order.
     /// </summary>
     internal static string OpenDataCsv(DemandInsights insights, int minimumOrders)
     {

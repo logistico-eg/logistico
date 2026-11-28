@@ -1,4 +1,4 @@
-@* Dashboard number: label and icon on top, a large value with a smaller unit ("131.9" + "مليون د.ع") underneath. *@
+@* Dashboard number: label and icon on top, a large value with a smaller unit ("131.9" + "مليون ج.م") underneath. *@
 @if (Href is null)
 {
     <div class="@CardClass" title="@Exact">@Content</div>
@@ -12,11 +12,11 @@ else
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public string Value { get; set; } = "";
 
-    /// <summary>A money amount: shown compact ("131.9" + "مليون د.ع") with the exact amount on hover.</summary>
+    /// <summary>A money amount: shown compact ("131.9" + "مليون ج.م") with the exact amount on hover.</summary>
     [Parameter] public decimal? Amount { get; set; }
-    [Parameter] public string Currency { get; set; } = "IQD";
+    [Parameter] public string Currency { get; set; } = "EGP";
 
-    /// <summary>Show every dinar (money owed to someone) instead of the rounded 1.7M.</summary>
+    /// <summary>Show every pound (money owed to someone) instead of the rounded 1.7M.</summary>
     [Parameter] public bool ExactAmount { get; set; }
 
     /// <summary>Several currency totals, shown compact with the exact totals on hover.</summary>

@@ -169,9 +169,9 @@ internal sealed class Shipment
         {
             throw Rule("shipment.cod_currency", "Cash-on-delivery amount and currency must be given together.");
         }
-        if (codAmount is not null && !string.Equals(request.CodCurrency, "IQD", StringComparison.Ordinal))
+        if (codAmount is not null && !string.Equals(request.CodCurrency, "EGP", StringComparison.Ordinal))
         {
-            throw Rule("shipment.cod_currency", "Cash-on-delivery is settled in IQD only.");
+            throw Rule("shipment.cod_currency", "Cash-on-delivery is settled in EGP only.");
         }
 
         if (request.DeclaredValue is > 0 && string.IsNullOrWhiteSpace(request.DeclaredCurrency))
@@ -644,7 +644,7 @@ internal sealed class Shipment
         GrossWeightKg = request.GrossWeightKg;
         ChargeableWeightKg = ChargeableWeight.Calculate(Mode, request.GrossWeightKg, VolumeCbm);
         CodAmount = cod;
-        CodCurrency = cod is null ? null : CodCurrency ?? "IQD";
+        CodCurrency = cod is null ? null : CodCurrency ?? "EGP";
         DeliveryFee = fee;
         ExternalReference = Clean(request.ExternalReference);
         Notes = Clean(request.Notes);

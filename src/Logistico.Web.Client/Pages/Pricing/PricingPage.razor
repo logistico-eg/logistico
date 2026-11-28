@@ -91,7 +91,7 @@ else
                                             <td class="lx-num">
                                                 @if (fee != standard)
                                                 {
-                                                    <span class="@(fee > standard ? "lx-text-danger" : "lx-text-success")">@(fee > standard ? "+" : "")@Fmt.Money(fee - standard, "IQD")</span>
+                                                    <span class="@(fee > standard ? "lx-text-danger" : "lx-text-success")">@(fee > standard ? "+" : "")@Fmt.Money(fee - standard, "EGP")</span>
                                                 }
                                             </td>
                                         </tr>
@@ -177,17 +177,17 @@ else
                 </div>
                 @{ var quote = card.Quote(from, to, weight, quoteSeller); }
                 <dl class="lx-props">
-                    <dt>@L[quote.SameGovernorate ? "Pricing_SameGovernorate" : "Pricing_Price"]</dt><dd>@Fmt.Money(quote.BaseFee, "IQD")</dd>
+                    <dt>@L[quote.SameGovernorate ? "Pricing_SameGovernorate" : "Pricing_Price"]</dt><dd>@Fmt.Money(quote.BaseFee, "EGP")</dd>
                     @if (quote.WeightCharge > 0)
                     {
-                        <dt>@L["Pricing_WeightCharge"]</dt><dd>@Fmt.Money(quote.WeightCharge, "IQD")</dd>
+                        <dt>@L["Pricing_WeightCharge"]</dt><dd>@Fmt.Money(quote.WeightCharge, "EGP")</dd>
                     }
                     @if (quote.DiscountPercent > 0)
                     {
                         <dt>@L["Pricing_Discount"]</dt><dd>@Fmt.Number(quote.DiscountPercent, 0)%</dd>
                     }
                 </dl>
-                <div class="lx-summary-total"><span>@L["Field_DeliveryFee"]</span><span>@Fmt.Money(quote.Fee, "IQD")</span></div>
+                <div class="lx-summary-total"><span>@L["Field_DeliveryFee"]</span><span>@Fmt.Money(quote.Fee, "EGP")</span></div>
             </Section>
             @if (card.UpdatedAt is { } changed)
             {

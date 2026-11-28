@@ -8,7 +8,7 @@ namespace Logistico.Modules.Shipments.Contracts.Rules;
 /// </summary>
 public static class CustomsDutyCalculator
 {
-    /// <summary>Central Bank of Iraq (CBI) official USD/IQD customs valuation rate.</summary>
+    /// <summary>Central Bank of Iraq (CBI) official USD/EGP customs valuation rate.</summary>
     public const decimal OfficialUsdToIqdRate = 1_310m;
 
     public sealed record CustomsOfficeInfo(string Code, string NameEn, string NameAr)
@@ -32,13 +32,13 @@ public static class CustomsDutyCalculator
         Offices.FirstOrDefault(o => string.Equals(o.Code, code, StringComparison.OrdinalIgnoreCase))?.Name ?? code ?? "";
 
     /// <summary>
-    /// The customs value in US dollars of what the shipper declared: dollars as they are, dinars at the official rate.
+    /// The customs value in US dollars of what the shipper declared: dollars as they are, pounds at the official rate.
     /// Other currencies, and no declared value, give 0: the clerk enters the dollar value from the commercial invoice.
     /// </summary>
     public static decimal CustomsValueUsd(decimal? declaredValue, string? currency) => (declaredValue, currency?.ToUpperInvariant()) switch
     {
         ( > 0 and var value, "USD") => value,
-        ( > 0 and var value, "IQD") => Math.Round(value / OfficialUsdToIqdRate, 2, MidpointRounding.AwayFromZero),
+        ( > 0 and var value, "EGP") => Math.Round(value / OfficialUsdToIqdRate, 2, MidpointRounding.AwayFromZero),
         _ => 0m,
     };
 

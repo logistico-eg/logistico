@@ -276,7 +276,7 @@ internal static class ShipmentEndpoints
                     Pieces = 1,
                     GrossWeightKg = 1m,
                     CodAmount = draft.CodAmount,
-                    CodCurrency = "IQD",
+                    CodCurrency = "EGP",
                     DeliveryFee = draft.DeliveryFee > 0
                         ? draft.DeliveryFee
                         : prices.Quote(merchant.Governorate, draft.DestinationCode, 1m, merchant.Id).Fee,

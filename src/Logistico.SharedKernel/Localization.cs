@@ -24,7 +24,7 @@ public static class AppCultures
     /// <summary>
     /// The culture used for formatting on both server and browser. For Arabic it keeps Western digits with
     /// "." for decimals and "," for thousands (ICU's Arabic separators ٫ and ٬ look like commas and make
-    /// 0٫49 kg and 308٬000 IQD ambiguous), keeps the minus sign left of the number in right-to-left text,
+    /// 0٫49 kg and 308٬000 EGP ambiguous), keeps the minus sign left of the number in right-to-left text,
     /// and uses Iraqi month names consistently (browser and server ICU data differ).
     /// </summary>
     public static CultureInfo Create(string? name)

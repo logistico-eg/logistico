@@ -90,7 +90,7 @@
   <data name="Problem_automation.stale" xml:space="preserve"><value>Someone else changed these rules. Reload and try again.</value></data>
   <data name="Problem_cash.changed" xml:space="preserve"><value>This courier's cash changed while it was being counted. Open the hand-in again.</value></data>
   <data name="Problem_shipment.return_after_payout" xml:space="preserve"><value>The cash of parcel {0} has already been paid to the seller. Agree the refund with the seller first; then the return can start.</value></data>
-  <data name="Problem_cash.repayment_too_high" xml:space="preserve"><value>The courier owes {0} IQD; a repayment cannot be more than that.</value></data>
+  <data name="Problem_cash.repayment_too_high" xml:space="preserve"><value>The courier owes {0} EGP; a repayment cannot be more than that.</value></data>
   <data name="Problem_cash.negative" xml:space="preserve"><value>The amount received cannot be negative.</value></data>
   <data name="Problem_cash.not_with_courier" xml:space="preserve"><value>The cash of parcel {0} is not with the courier.</value></data>
   <data name="Problem_cash.nothing_to_hand_in" xml:space="preserve"><value>This courier has no collected cash to hand in.</value></data>

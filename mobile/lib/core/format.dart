@@ -12,11 +12,11 @@ class Fmt {
 
   String number(num value) => NumberFormat.decimalPattern('en').format(value);
 
-  String money(num? value) => value == null ? '—' : '${number(value.round())} ${_ar ? 'د.ع' : 'IQD'}';
+  String money(num? value) => value == null ? '—' : '${number(value.round())} ${_ar ? 'ج.م' : 'EGP'}';
 
-  /// "45.3M IQD" for dashboards.
+  /// "45.3M EGP" for dashboards.
   String compactMoney(num value) =>
-      value.abs() >= 1e6 ? '${(value / 1e6).toStringAsFixed(1)}${_ar ? ' مليون' : 'M'} ${_ar ? 'د.ع' : 'IQD'}' : money(value);
+      value.abs() >= 1e6 ? '${(value / 1e6).toStringAsFixed(1)}${_ar ? ' مليون' : 'M'} ${_ar ? 'ج.م' : 'EGP'}' : money(value);
 
   String dateTime(DateTime? value) => value == null ? '—' : DateFormat('d MMM y · HH:mm', _ar ? 'ar' : 'en').format(value.toLocal());
 

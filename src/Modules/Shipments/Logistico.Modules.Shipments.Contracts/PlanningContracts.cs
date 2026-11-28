@@ -72,7 +72,7 @@ public sealed class PlanningPolicy : IValidatableObject
     [Range(0.5, 120, ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Range))]
     public double TruckCapacityM3 { get; set; } = 35;
 
-    /// <summary>Driver and fixed cost of one truck trip (IQD).</summary>
+    /// <summary>Driver and fixed cost of one truck trip (EGP).</summary>
     [Range(typeof(decimal), "0", "100000000", ParseLimitsInInvariantCulture = true, ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Range))]
     public decimal TruckTripCostIqd { get; set; } = 150_000;
 

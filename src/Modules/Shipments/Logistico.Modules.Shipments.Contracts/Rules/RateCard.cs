@@ -6,13 +6,13 @@ using Logistico.SharedKernel.Iraq;
 namespace Logistico.Modules.Shipments.Contracts.Rules;
 
 /// <summary>
-/// A company's delivery prices (IQD): one price inside the seller's own governorate, a price per destination
+/// A company's delivery prices (EGP): one price inside the seller's own governorate, a price per destination
 /// governorate otherwise, a weight allowance with a charge per extra kilogram, and discounts for chosen sellers.
 /// The order form and the server quote from the same card, so the fee a seller sees is the fee that is booked.
 /// </summary>
 public sealed class RateCard : IValidatableObject
 {
-    /// <summary>Fees are rounded to the nearest 250 IQD (the smallest note in daily use).</summary>
+    /// <summary>Fees are rounded to the nearest 250 EGP (the smallest note in daily use).</summary>
     public const decimal Rounding = 250m;
 
     [Range(0, 1_000_000, ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Range))]
@@ -22,7 +22,7 @@ public sealed class RateCard : IValidatableObject
     [Range(0, 1_000_000, ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Range))]
     public decimal DefaultFee { get; set; } = 6_000m;
 
-    /// <summary>Price per destination governorate (ISO code → IQD), for deliveries outside the seller's governorate.</summary>
+    /// <summary>Price per destination governorate (ISO code → EGP), for deliveries outside the seller's governorate.</summary>
     public Dictionary<string, decimal> GovernorateFees { get; set; } = DefaultGovernorateFees();
 
     [Range(0, 100, ErrorMessageResourceType = typeof(ValidationText), ErrorMessageResourceName = nameof(ValidationText.Range))]
@@ -100,7 +100,7 @@ public sealed class RateCard : IValidatableObject
         UpdatedBy = UpdatedBy,
     };
 
-    /// <summary>Common Iraqi prices: north 8,000, south 7,000, central and mid-Euphrates 6,000 IQD.</summary>
+    /// <summary>Common Iraqi prices: north 8,000, south 7,000, central and mid-Euphrates 6,000 EGP.</summary>
     public static Dictionary<string, decimal> DefaultGovernorateFees() => IraqGovernorates.All.ToDictionary(
         g => g.Code,
         g => g.Code switch

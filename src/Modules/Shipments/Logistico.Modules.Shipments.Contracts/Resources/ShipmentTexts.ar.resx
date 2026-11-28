@@ -90,7 +90,7 @@
   <data name="Problem_automation.stale" xml:space="preserve"><value>عدّل شخص آخر هذه القواعد. حدّث الصفحة وأعد المحاولة.</value></data>
   <data name="Problem_cash.changed" xml:space="preserve"><value>تغيّر نقد المندوب أثناء العدّ. افتح الاستلام مرة أخرى.</value></data>
   <data name="Problem_shipment.return_after_payout" xml:space="preserve"><value>نقد الطرد {0} دُفع للبائع بالفعل. اتفق على الاسترداد مع البائع أولاً، ثم يمكن بدء الإرجاع.</value></data>
-  <data name="Problem_cash.repayment_too_high" xml:space="preserve"><value>على المندوب {0} د.ع فقط؛ لا يمكن أن يزيد التسديد على ذلك.</value></data>
+  <data name="Problem_cash.repayment_too_high" xml:space="preserve"><value>على المندوب {0} ج.م فقط؛ لا يمكن أن يزيد التسديد على ذلك.</value></data>
   <data name="Problem_cash.negative" xml:space="preserve"><value>لا يمكن أن يكون المبلغ المستلم سالباً.</value></data>
   <data name="Problem_cash.not_with_courier" xml:space="preserve"><value>مبلغ الطرد {0} ليس لدى المندوب.</value></data>
   <data name="Problem_cash.nothing_to_hand_in" xml:space="preserve"><value>لا توجد لدى هذا المندوب مبالغ محصَّلة للتسليم.</value></data>
